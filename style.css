@@ -26,8 +26,10 @@ body.light {
   --line: rgba(0,0,0,0.12);
 }
 
-html {
-  scroll-behavior: smooth;
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 body {
@@ -400,11 +402,14 @@ body {
 }
 
 .product-grid {
-  grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
 }
 
 .product-card {
-  padding: 28px;
+  width: 100%;
+    padding: 28px;
   min-height: 500px;
   transition: transform 0.25s, box-shadow 0.3s;
   transform-style: preserve-3d;
@@ -510,7 +515,9 @@ body {
 }
 
 .compare-grid {
-  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
 }
 
 .compare-card {
@@ -630,9 +637,17 @@ body {
 @keyframes shine {
   0% { transform: translateX(-120%) rotate(25deg); }
   100% { transform: translateX(120%) rotate(25deg); }
+
+}
+.hero-content {
+  min-width: 0;
 }
 
-@media (max-width: 950px) {
+.hero-content h1 {
+  word-break: break-word;
+}
+
+@media (max-width: 1200px) {
   .hero,
   .feature-box {
     grid-template-columns: 1fr;
@@ -659,6 +674,7 @@ body {
   }
 
   .phone-3d {
+   max-width: 100%;
     width: 245px;
     height: 500px;
   }
