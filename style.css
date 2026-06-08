@@ -1,0 +1,639 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg: #03040a;
+  --text: #f5f5f7;
+  --muted: #b8bcc8;
+  --card: rgba(255,255,255,0.08);
+  --line: rgba(255,255,255,0.15);
+  --blue: #0071e3;
+  --cyan: #00d4ff;
+  --purple: #a855f7;
+  --pink: #ff4ecd;
+  --gold: #ffb86c;
+}
+
+body.light {
+  --bg: #f5f5f7;
+  --text: #111;
+  --muted: #555;
+  --card: rgba(0,0,0,0.06);
+  --line: rgba(0,0,0,0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(0,113,227,0.45), transparent 30%),
+    radial-gradient(circle at 90% 20%, rgba(168,85,247,0.35), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(0,212,255,0.25), transparent 35%),
+    linear-gradient(135deg, var(--bg), #07101f, #111827);
+  overflow-x: hidden;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(0,212,255,0.18), transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.orb {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.5;
+  z-index: -2;
+  animation: orbMove 9s infinite alternate ease-in-out;
+}
+
+.orb-one { background: var(--blue); top: 10%; left: 5%; }
+.orb-two { background: var(--purple); top: 40%; right: 5%; animation-delay: 2s; }
+.orb-three { background: var(--pink); bottom: 5%; left: 35%; animation-delay: 4s; }
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(3,4,10,0.68);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(24px);
+  z-index: 1000;
+}
+
+.apple-logo {
+  font-size: 2.2rem;
+  text-decoration: none;
+  background: linear-gradient(135deg, white, var(--cyan), var(--purple), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(0,212,255,0.7));
+  transition: 0.3s;
+}
+
+.apple-logo:hover {
+  transform: scale(1.2) rotate(-8deg);
+  filter: drop-shadow(0 0 24px rgba(168,85,247,1));
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a,
+.mobile-menu a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.mobile-menu a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-actions button,
+.primary-btn,
+.secondary-btn,
+.add-btn,
+.quick-btn,
+.filter,
+.tab,
+.checkout-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: 0.3s;
+}
+
+#themeBtn,
+#menuBtn,
+.secondary-btn,
+.quick-btn,
+.filter,
+.tab {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+#cartBtn,
+.add-btn,
+.checkout-btn {
+  background: var(--text);
+  color: var(--bg);
+}
+
+#cartCount {
+  background: var(--blue);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 5px;
+}
+
+#menuBtn {
+  display: none;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 72px;
+  right: 8%;
+  width: 220px;
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(3,4,10,0.9);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  backdrop-filter: blur(25px);
+  z-index: 999;
+}
+
+.mobile-menu.show {
+  display: flex;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 150px 8% 80px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.78rem;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(3.8rem, 8vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -5px;
+  background: linear-gradient(135deg, white, #dbeafe, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p,
+.product-card p,
+.feature-box p,
+.compare-card p,
+.final-cta p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-content > p {
+  font-size: 1.25rem;
+  max-width: 640px;
+  margin: 30px 0;
+}
+
+.hero-buttons,
+.hero-picker,
+.filters {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 0 35px rgba(0,113,227,0.45);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.add-btn:hover,
+.quick-btn:hover,
+.filter:hover {
+  transform: translateY(-4px);
+}
+
+.hero-picker {
+  margin-top: 35px;
+}
+
+.hero-chip {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.hero-chip.active,
+.filter.active,
+.tab.active {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: white;
+}
+
+.phone-3d {
+  width: 305px;
+  height: 600px;
+  margin: auto;
+  border-radius: 55px;
+  padding: 14px;
+  background: linear-gradient(145deg, white, #888, #111);
+  box-shadow:
+    0 0 95px rgba(0,212,255,0.38),
+    0 0 160px rgba(168,85,247,0.25);
+  animation: floatPhone 5s infinite ease-in-out;
+}
+
+.phone-screen {
+  height: 100%;
+  border-radius: 42px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0,212,255,0.95), transparent 30%),
+    radial-gradient(circle at 75% 80%, rgba(255,78,205,0.75), transparent 35%),
+    linear-gradient(145deg, #03040a, #111827);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+}
+
+.island {
+  position: absolute;
+  top: 20px;
+  width: 95px;
+  height: 28px;
+  background: black;
+  border-radius: 999px;
+}
+
+.stats,
+.product-grid,
+.compare-grid {
+  display: grid;
+  gap: 25px;
+}
+
+.stats {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 50px 8%;
+  text-align: center;
+}
+
+.stats div,
+.product-card,
+.feature-box,
+.compare-card,
+.final-cta,
+.cart-drawer,
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(25px);
+  border-radius: 34px;
+  box-shadow: 0 25px 90px rgba(0,0,0,0.25);
+}
+
+.stats div {
+  padding: 38px;
+}
+
+.stats h2 {
+  font-size: 3.2rem;
+}
+
+.products,
+.features,
+.compare {
+  padding: 100px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2,
+.feature-box h2,
+.final-cta h2 {
+  font-size: clamp(2.7rem, 5vw, 5.2rem);
+  letter-spacing: -2px;
+}
+
+.filters {
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.product-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.product-card {
+  padding: 28px;
+  min-height: 500px;
+  transition: transform 0.25s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+}
+
+.product-card:hover {
+  box-shadow: 0 0 70px rgba(0,212,255,0.25);
+}
+
+.product-card strong {
+  display: block;
+  font-size: 1.45rem;
+  margin: 18px 0;
+}
+
+.mockup {
+  height: 210px;
+  border-radius: 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #111, #333, var(--cyan));
+}
+
+.mockup::after {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: rotate(25deg);
+  animation: shine 4s infinite;
+}
+
+.iphone-mockup div {
+  width: 85px;
+  height: 170px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #eee, #222);
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 25px rgba(255,255,255,0.35);
+}
+
+.mac-mockup div {
+  width: 180px;
+  height: 110px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #eee, #111);
+  position: absolute;
+  left: 50%;
+  top: 35px;
+  transform: translateX(-50%);
+  box-shadow: 0 30px 0 #777;
+}
+
+.ipad-mockup div {
+  width: 140px;
+  height: 170px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f5f5f7, #0071e3);
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+}
+
+.watch-mockup div {
+  width: 95px;
+  height: 115px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #111, var(--gold));
+  position: absolute;
+  left: 50%;
+  top: 45px;
+  transform: translateX(-50%);
+  box-shadow: 0 -45px 0 -30px #777, 0 45px 0 -30px #777;
+}
+
+.add-btn,
+.quick-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.feature-box {
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.feature-tabs {
+  display: grid;
+  gap: 15px;
+}
+
+.tab {
+  border-radius: 18px;
+  text-align: left;
+}
+
+.compare-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.compare-card {
+  padding: 38px;
+  text-align: center;
+}
+
+.highlight {
+  border-color: var(--cyan);
+  transform: scale(1.05);
+}
+
+.final-cta {
+  text-align: center;
+  margin: 80px 8%;
+  padding: 90px 8%;
+}
+
+.final-cta p {
+  max-width: 650px;
+  margin: 20px auto 35px;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 90px;
+  right: -420px;
+  width: 360px;
+  max-width: 90%;
+  padding: 25px;
+  z-index: 1200;
+  transition: 0.4s;
+}
+
+.cart-drawer.show {
+  right: 25px;
+}
+
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#closeCart,
+#closeModal {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.cart-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1300;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: 460px;
+  max-width: 90%;
+  padding: 35px;
+}
+
+#topBtn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  display: none;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: 0.8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hide {
+  display: none;
+}
+
+@keyframes floatPhone {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-25px) rotate(2deg); }
+}
+
+@keyframes orbMove {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, -50px) scale(1.25); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%) rotate(25deg); }
+  100% { transform: translateX(120%) rotate(25deg); }
+}
+
+@media (max-width: 950px) {
+  .hero,
+  .feature-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  #menuBtn {
+    display: block;
+  }
+
+  .stats,
+  .product-grid,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons,
+  .hero-picker {
+    justify-content: center;
+  }
+
+  .phone-3d {
+    width: 245px;
+    height: 500px;
+  }
+
+  .highlight {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple | Futuristic Landing Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+  <div class="cursor-glow"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+  <div class="orb orb-three"></div>
+
+  <header class="navbar">
+    <a href="#hero" class="apple-logo"></a>
+
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#products">Products</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="themeBtn">☀️</button>
+      <button id="cartBtn">Bag <span id="cartCount">0</span></button>
+      <button id="menuBtn">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero">Home</a>
+    <a href="#products">Products</a>
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h2>Your Bag</h2>
+      <button id="closeCart">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <h3>Total: $<span id="cartTotal">0</span></h3>
+    <button class="checkout-btn">Checkout</button>
+  </aside>
+
+  <section class="hero" id="hero">
+    <div class="hero-content reveal">
+      <p class="eyebrow">Apple reimagined</p>
+      <h1>Think different. Feel future.</h1>
+      <p>
+        A futuristic Apple landing page with motion, interaction, luxury gradients,
+        and product experiences that make users want to shop immediately.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#products" class="primary-btn">Shop Now</a>
+        <a href="#features" class="secondary-btn">Explore Features</a>
+      </div>
+
+      <div class="hero-picker">
+        <button class="hero-chip active" data-product="iPhone 16 Pro" data-copy="Titanium. Power. Intelligence.">iPhone</button>
+        <button class="hero-chip" data-product="MacBook Air" data-copy="Thin. Silent. Supercharged.">MacBook</button>
+        <button class="hero-chip" data-product="iPad Pro" data-copy="Creative power in your hands.">iPad</button>
+      </div>
+    </div>
+
+    <div class="hero-device reveal">
+      <div class="phone-3d">
+        <div class="phone-screen">
+          <div class="island"></div>
+          <h2 id="heroProduct">iPhone 16 Pro</h2>
+          <p id="heroCopy">Titanium. Power. Intelligence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats reveal">
+    <div><h2 class="counter" data-target="48">0</h2><p>Hour Battery</p></div>
+    <div><h2 class="counter" data-target="120">0</h2><p>Hz Display</p></div>
+    <div><h2 class="counter" data-target="4">0</h2><p>Premium Products</p></div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="section-title reveal">
+      <p class="eyebrow">Shop Apple</p>
+      <h2>Products that feel alive.</h2>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="phone">iPhone</button>
+      <button class="filter" data-filter="computer">Mac</button>
+      <button class="filter" data-filter="tablet">iPad</button>
+      <button class="filter" data-filter="watch">Watch</button>
+    </div>
+
+    <div class="product-grid">
+      <article class="product-card reveal" data-category="phone" data-name="iPhone 16 Pro" data-price="999">
+        <div class="mockup iphone-mockup"><div></div></div>
+        <h3>iPhone 16 Pro</h3>
+        <p>Titanium design, pro camera system, and futuristic power.</p>
+        <strong>$999</strong>
+        <button class="quick-btn">Quick View</button>
+        <button class="add-btn">Add to Bag</button>
+      </article>
+
+      <article class="product-card reveal" data-category="computer" data-name="MacBook Air" data-price="1299">
+        <div class="mockup mac-mockup"><div></div></div>
+        <h3>MacBook Air</h3>
+        <p>Thin, silent, fast, and perfect for school or creative work.</p>
+        <strong>$1299</strong>
+        <button class="quick-btn">Quick View</button>
+        <button class="add-btn">Add to Bag</button>
+      </article>
+
+      <article class="product-card reveal" data-category="tablet" data-name="iPad Pro" data-price="799">
+        <div class="mockup ipad-mockup"><div></div></div>
+        <h3>iPad Pro</h3>
+        <p>A powerful glass canvas for notes, drawing, and entertainment.</p>
+        <strong>$799</strong>
+        <button class="quick-btn">Quick View</button>
+        <button class="add-btn">Add to Bag</button>
+      </article>
+
+      <article class="product-card reveal" data-category="watch" data-name="Apple Watch Ultra" data-price="399">
+        <div class="mockup watch-mockup"><div></div></div>
+        <h3>Apple Watch Ultra</h3>
+        <p>Fitness, health, adventure, and style on your wrist.</p>
+        <strong>$399</strong>
+        <button class="quick-btn">Quick View</button>
+        <button class="add-btn">Add to Bag</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature-box reveal">
+      <div>
+        <p class="eyebrow">Interactive experience</p>
+        <h2 id="featureTitle">Performance</h2>
+        <p id="featureText">Everything feels smooth, instant, and powerful.</p>
+      </div>
+
+      <div class="feature-tabs">
+        <button class="tab active" data-title="Performance" data-text="Everything feels smooth, instant, and powerful.">Performance</button>
+        <button class="tab" data-title="Design" data-text="Glass, metal, glowing gradients, and premium Apple-inspired polish.">Design</button>
+        <button class="tab" data-title="Camera" data-text="Cinematic visuals and professional creative tools.">Camera</button>
+        <button class="tab" data-title="Ecosystem" data-text="All products feel connected, clean, and effortless.">Ecosystem</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="section-title reveal">
+      <p class="eyebrow">Compare</p>
+      <h2>Choose your upgrade.</h2>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card reveal">
+        <h3>iPhone</h3>
+        <p>Best for photos, videos, gaming, and daily use.</p>
+        <strong>From $999</strong>
+      </div>
+
+      <div class="compare-card reveal highlight">
+        <h3>MacBook</h3>
+        <p>Best for school, editing, coding, and productivity.</p>
+        <strong>From $1299</strong>
+      </div>
+
+      <div class="compare-card reveal">
+        <h3>iPad</h3>
+        <p>Best for notes, creativity, and entertainment.</p>
+        <strong>From $799</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta reveal">
+    <h2>Your next upgrade starts here.</h2>
+    <p>Premium visuals. Smooth interaction. A landing page built to beat basic Apple recreations.</p>
+    <a href="#products" class="primary-btn">Start Shopping</a>
+  </section>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button id="closeModal">×</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <h3 id="modalPrice"></h3>
+    </div>
+  </div>
+
+  <button id="topBtn">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
